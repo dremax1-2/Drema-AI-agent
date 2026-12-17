@@ -1,16 +1,19 @@
-# Render Blueprint — optional. You can also create the service by hand (see README).
+# Render Blueprint — FREE public test deployment.
+# This gives Dremax a public .onrender.com link anyone can open.
+# Free services sleep after inactivity and the SQLite database can reset.
+# Upgrade to a paid instance + persistent disk before relying on stored data.
 services:
   - type: web
     name: dremax-ai-agent
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: echo "No build step — Dremax has zero dependencies"
     startCommand: npm start
     envVars:
       - key: NODE_VERSION
         value: "24"
       - key: DATABASE_PATH
-        value: /data/dremax.db
+        value: /tmp/dremax.db
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_TEXT_MODEL
@@ -25,7 +28,3 @@ services:
         value: Emmanuel
       - key: APP_URL
         sync: false
-    disk:
-      name: dremax-data
-      mountPath: /data
-      sizeGB: 1

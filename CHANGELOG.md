@@ -2,6 +2,10 @@
 
 All notable changes to Dremax AI Agent are documented here.
 
+## Unreleased
+
+- Changed the default Render Blueprint to the free plan so Dremax can get a public test link without hosting payment; documented free-tier sleep/database-reset limits and the paid persistent-disk upgrade path.
+
 ## 1.0.0 — 2026-12-17
 
 ### Added

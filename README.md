@@ -3,7 +3,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.5-339933)
 ![Status](https://img.shields.io/badge/status-v1%20prototype%20%2B%20hosted%20code-blue)
 
-> **Project status:** Dremax v1 is built and tested. A shareable prototype is available through Muse, and this repository contains the standalone hosted version. Production deployment is paused until hosting and Gemini billing are ready; no public production link is claimed yet.
+> **Project status:** Dremax v1 is built and tested. A shareable prototype is available through Muse, and this repository contains the standalone hosted version. Free public test deployment is configured in `render.yaml`; production deployment with a persistent disk can be enabled later when hosting and Gemini billing are ready.
 
 **Developer docs:** [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -85,7 +85,13 @@ npm test
    Defaults in Dremax: text `gemini-2.5-flash`, image `gemini-2.5-flash-image`.
    If Google renames models, just change the env vars below — no code change.
 
-## Step 2 — Put Dremax online (Render example)
+## Free public link (start here if you have no hosting budget)
+
+The included `render.yaml` now uses Render's **free** web-service plan and no disk, so it should not ask for hosting payment. In Render, choose **New → Blueprint**, select this repository, paste the secret environment values when asked, and deploy. Render gives a public `.onrender.com` link that anyone can open and install from.
+
+Free limits: the service sleeps after inactivity, the first visit can be slow, and the SQLite database in `/tmp` can reset. Use this to share and test Dremax. Gemini text can use the free tier within quota; image generation still needs Google billing, so turn images off in Admin if billing is not enabled.
+
+## Step 2 — Put Dremax online properly (Render example)
 
 Any host that runs Node with a **persistent disk** works (Render, Railway, a VPS).
 Avoid serverless/ephemeral hosts for the database file, or accounts/chats will
