@@ -1,5 +1,13 @@
 # Dremax AI Agent™
 
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.5-339933)
+![Status](https://img.shields.io/badge/status-v1%20prototype%20%2B%20hosted%20code-blue)
+
+> **Project status:** Dremax v1 is built and tested. A shareable prototype is available through Muse, and this repository contains the standalone hosted version. Production deployment is paused until hosting and Gemini billing are ready; no public production link is claimed yet.
+
+**Developer docs:** [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+
 Your own personal AI agent — standalone, shareable, and installable as a web app.
 It does **not** run inside Claude. It has its own backend, its own database, your
 admin portal, and its own AI brain (Google Gemini, called from the server).
