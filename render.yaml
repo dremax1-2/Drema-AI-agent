@@ -1,0 +1,31 @@
+# Render Blueprint — optional. You can also create the service by hand (see README).
+services:
+  - type: web
+    name: dremax-ai-agent
+    runtime: node
+    plan: starter
+    buildCommand: echo "No build step — Dremax has zero dependencies"
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_PATH
+        value: /data/dremax.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_TEXT_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-2.5-flash-image
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Emmanuel
+      - key: APP_URL
+        sync: false
+    disk:
+      name: dremax-data
+      mountPath: /data
+      sizeGB: 1

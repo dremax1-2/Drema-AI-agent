@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dremax AI Agent™</title>
+<meta name="description" content="Chat with Dremax: images, code, SEO, Fiverr research, client memory, goals, calendar and scheduled voice calls.">
+<meta name="theme-color" content="#0b2f9f">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar" aria-label="Dremax menu">
+    <a class="brand" href="/"><span class="glass-d" aria-hidden="true">D</span> Dremax AI</a>
+    <button id="newChat" class="go">+ New chat</button>
+    <nav aria-label="Sections">
+      <button class="navbtn" data-view="chat">💬 Chat</button>
+      <button class="navbtn" data-view="image">🎨 Image</button>
+      <button class="navbtn" data-view="video">🎬 Video</button>
+      <button class="navbtn" data-view="calendar">📅 Calendar &amp; calls</button>
+      <button class="navbtn" data-view="goals">◎ Goals</button>
+      <button class="navbtn" data-view="clients">🤝 Client Memory Rooms</button>
+      <button class="navbtn" data-view="workspace">⚙ Your workspace</button>
+      <button class="navbtn" data-view="admin" id="adminNav" hidden>🛡 Admin portal</button>
+    </nav>
+    <p class="sidehead">Recent chats</p>
+    <div id="recent" aria-label="Recent chats"></div>
+    <div class="sidefoot">
+      <span class="avatar" id="avatar" aria-hidden="true">?</span>
+      <span style="flex:1;min-width:0"><b id="sideName">Guest</b><br>
+        <span class="small muted" id="sideSub">Your workspace</span></span>
+      <button id="themeBtn" aria-label="Toggle dark mode" title="Dark / light">🌙</button>
+    </div>
+  </aside>
+
+  <div id="main">
+    <header id="topbar">
+      <button id="menuBtn" class="ghost" aria-label="Open menu">☰</button>
+      <h1 id="chatTitle">Dremax AI Agent™</h1>
+      <label class="small muted" for="depth" style="margin:0">Depth</label>
+      <select id="depth" aria-label="Answer depth">
+        <option value="fast">Fast</option>
+        <option value="balanced">Balanced</option>
+        <option value="deep" selected>Deep</option>
+      </select>
+      <button id="callBtn" class="ghost">📞 Call</button>
+      <button id="exportBtn" class="ghost">Export</button>
+      <button id="authBtn" class="go">Sign in</button>
+    </header>
+
+    <main id="view" aria-live="polite"><div class="inner" id="viewInner"></div></main>
+
+    <footer id="composer">
+      <div class="inner">
+        <div id="attRow" hidden><img id="attThumb" alt="" hidden>
+          <span id="attName" style="flex:1"></span>
+          <button id="attRemove" class="ghost" type="button">Remove</button></div>
+        <form class="bar" id="chatForm">
+          <label id="attachBtn" title="Add a picture or file" aria-label="Add a picture or file">+
+            <input id="fileInput" type="file" hidden
+              accept="image/png,image/jpeg,image/webp,.txt,.md,.csv,.json,.js,.ts,.html,.css,.py,.java,.c,.cpp">
+          </label>
+          <textarea id="msgInput" rows="1" aria-label="Message Dremax" placeholder="Ask Dremax anything"></textarea>
+          <button class="go" id="sendBtn" type="submit">Send</button>
+        </form>
+        <p class="small muted" style="margin-top:6px">+ adds pictures (JPG, PNG, WEBP) and text or code files. No PDF or Word yet.
+          Dremax can make mistakes — check important facts.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<dialog id="authDialog" aria-labelledby="authHeading">
+  <div style="text-align:center"><span class="glass-d" style="margin:0 auto" aria-hidden="true">D</span>
+    <h2 id="authHeading" style="margin-top:12px">Welcome to Dremax</h2>
+    <p class="muted small">Sign in so Dremax remembers your chats, goals and clients.</p></div>
+  <form id="authForm">
+    <div id="nameField"><label for="authName">Your name</label><input id="authName" autocomplete="name"></div>
+    <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
+    <label for="authPassword">Password (8+ characters)</label>
+    <input id="authPassword" type="password" autocomplete="current-password" required>
+    <p id="authError" class="danger small" role="alert"></p>
+    <button class="go" id="authSubmit" style="width:100%;padding:13px;margin-top:14px">Create account</button>
+  </form>
+  <p class="small" style="text-align:center;margin-top:14px">
+    <button id="authToggle" style="color:var(--blue2);text-decoration:underline">I already have an account</button></p>
+  <p class="small" style="text-align:center"><button id="authClose">Close</button></p>
+</dialog>
+
+<div id="callScreen" role="dialog" aria-label="Voice call with Dremax" hidden>
+  <div class="glass-d" aria-hidden="true">D</div>
+  <h2 id="callTitle">Dremax call</h2>
+  <p id="callStatus" role="status">Connecting…</p>
+  <p id="callHeard" style="max-width:620px"></p>
+  <div class="row" style="justify-content:center">
+    <button id="muteBtn" class="go fixed">Mute</button>
+    <button id="endCallBtn" class="ghost fixed" style="background:#fff;color:#041246">End call</button>
+  </div>
+  <p class="small" style="opacity:.85">In-app voice call. Real phone-number calls need a telephony provider — see the README.</p>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

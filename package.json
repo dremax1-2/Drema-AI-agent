@@ -1,0 +1,1 @@
+{"description":"Dremax AI Agent — standalone, installable personal AI web app with backend and admin portal","engines":{"node":">=22.5"},"name":"dremax-ai-agent","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js","test":"node test/smoke.mjs"},"version":"1.0.0"}
